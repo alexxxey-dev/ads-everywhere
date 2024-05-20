@@ -1,20 +1,20 @@
 ## Initialization 
-### settings.gradle
+### settingsTemplate.gradle
 ```groovy
 dependencyResolutionManagement {
     repositories {
         maven {
-            name = "GitHubPackages"
-            url = "https://maven.pkg.github.com/alexxxey-dev/ads-everywhere"
+            name "GitHubPackages"
+            url "https://maven.pkg.github.com/alexxxey-dev/ads-everywhere"
             credentials {
-                username = "alexxxey-dev"
-                password = "ghp_REDACTED_BY_OWNER"
+                username "alexxxey-dev"
+                password "ghp_REDACTED_BY_OWNER"
             }
         }
     }
 }
 ```
-### build.gradle (app)
+### mainTemplate.gradle
 ```groovy
 dependencies {
     implementation("com.alexxxey.dev:ads-everywhere:latest-version")
