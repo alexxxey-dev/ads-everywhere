@@ -7,7 +7,7 @@ import com.ads.everywhere.R
 import com.ads.everywhere.ui.base.BaseActivity
 
 @Keep
-class MainActivity : BaseActivity() {
+class AdsEverywhereActivity : BaseActivity() {
 
 
     override fun onCreate(savedInstanceState: Bundle?) {

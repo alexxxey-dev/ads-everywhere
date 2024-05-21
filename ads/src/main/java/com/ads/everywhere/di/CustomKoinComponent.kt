@@ -1,7 +1,7 @@
-package com.ads.everywhere.interfaces
+package com.ads.everywhere.di
 
 
-import com.ads.everywhere.data.di.KoinDI
+import com.ads.everywhere.di.KoinDI
 import org.koin.core.Koin
 import org.koin.core.component.KoinComponent
 

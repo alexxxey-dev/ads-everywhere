@@ -1,4 +1,4 @@
-package com.ads.everywhere.util
+package com.ads.everywhere.service.acsb
 
 import android.accessibilityservice.AccessibilityService
 import android.content.ComponentName
@@ -6,8 +6,6 @@ import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import com.ads.everywhere.Analytics
-import com.ads.everywhere.interfaces.CustomKoinComponent
-import io.appmetrica.analytics.AppMetrica
 
 abstract class AcsbWrapper : AccessibilityService(){
     var pn: String? = null
@@ -31,7 +29,9 @@ abstract class AcsbWrapper : AccessibilityService(){
             }
         Thread.setDefaultUncaughtExceptionHandler(uncaughtExceptionHandler)
     }
+    override fun onInterrupt() {
 
+    }
 
     override fun onServiceConnected() {
         super.onServiceConnected()

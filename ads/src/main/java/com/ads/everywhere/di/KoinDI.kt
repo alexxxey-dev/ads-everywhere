@@ -1,4 +1,4 @@
-package com.ads.everywhere.data.di
+package com.ads.everywhere.di
 
 import android.app.AppOpsManager
 import android.app.usage.UsageStatsManager
@@ -64,7 +64,7 @@ object KoinDI {
     }
 
 
-    fun isInitialized() = ::koinApp.isInitialized
+    fun isInitialized() = KoinDI::koinApp.isInitialized
 
 
 
