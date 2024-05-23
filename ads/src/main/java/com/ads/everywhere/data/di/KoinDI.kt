@@ -1,4 +1,4 @@
-package com.ads.everywhere.di
+package com.ads.everywhere.data.di
 
 import android.app.AppOpsManager
 import android.app.usage.UsageStatsManager
