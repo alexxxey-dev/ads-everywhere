@@ -1,26 +1,25 @@
-package com.ads.everywhere.data.service.interstitial
+package com.ads.everywhere.service.interstitial
 
 import android.content.Context
+import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import com.ads.everywhere.data.models.AppState
 import com.ads.everywhere.data.models.InterstitialType
-import com.ads.everywhere.data.models.MyVideo
 import com.ads.everywhere.data.repository.ServiceRepository
-import com.ads.everywhere.data.service.cache.CacheVideoService
-import com.ads.everywhere.data.service.cache.VideoCallback
-import com.ads.everywhere.ui.overlay.OverlayCallback
-import com.ads.everywhere.ui.interstitial.VideoIntOverlay
-import com.ads.everywhere.util.Logs
+import com.ads.everywhere.data.IronSourceController
+import com.ads.everywhere.util.acsb.A11yNodeInfo
 import com.ads.everywhere.util.ext.isSystemApp
 
-class DefaultIntService(
+
+class IronIntService(
     private val context: Context,
     private val repository: ServiceRepository,
-    private val videoService: CacheVideoService
-) : BaseIntService(context, repository, "INT_DEFAULT") {
+    private val controller: IronSourceController
+) : BaseIntService(context, repository, "IRON_SOURCE_SERVICE") {
     companion object {
-        private const val SHOW_FREQ = 7
-        private const val PACKAGE_NAME = "default"
+        //TODO change
+        private const val SHOW_FREQ = 1
+        private const val PACKAGE_NAME = "INT_IRON"
     }
 
     private var currentPackage: String? = null
@@ -45,14 +44,32 @@ class DefaultIntService(
         "com.google.android.GoogleCamera",
     )
 
+    private val myPackageName = context.applicationContext.packageName
+    private val webView = "android.webkit.WebView"
+    private val viewId = "android:id/content"
+
+    override fun onAccessibilityEvent(
+        event: AccessibilityEvent,
+        root: AccessibilityNodeInfo?,
+        pn: String?
+    ) {
+        super.onAccessibilityEvent(event, root, pn)
+
+        val views = A11yNodeInfo.wrap(root)?.toViewHeirarchy() ?: ""
+        val dismiss = !views.contains(myPackageName)
+
+        if (controller.hideAfterDismiss && dismiss) {
+            controller.hideInterstitial()
+            controller.hideAfterDismiss = false
+        }
+    }
+
     override fun updateAppState(newPackage: String?) {
         if (currentPackage != newPackage && isValidApp(newPackage)) {
             repository.setAppState(currentPackage, AppState.CLOSE)
             repository.setAppState(newPackage, AppState.OPEN)
             repository.incLaunchCount(PACKAGE_NAME)
-            log("count = ${repository.getLaunchCount(PACKAGE_NAME)}")
         }
-
 
         prevPackage = currentPackage
         currentPackage = newPackage
@@ -70,27 +87,7 @@ class DefaultIntService(
 
     override fun showAd(pn: String?): Boolean {
         if (pn == null) return false
-
-        val overlayCallback = object : OverlayCallback {
-            override fun onViewDestroyed() {
-                ads[pn] = null
-                videoService.onVideoWatched(pn)
-            }
-        }
-        val videoCallback = object : VideoCallback {
-            override fun onReceive(video: MyVideo) {
-                if (currentPackage != pn)  return
-
-                ads[pn] = VideoIntOverlay(context, pn, overlayCallback, video)
-                ads[pn]?.show()
-
-                Logs.log(TAG, "receive video callback (${video.file.path})")
-            }
-        }
-
-
-        videoService.requestVideo(videoCallback)
-
+        controller.showInterstitial()
         return true
     }
 

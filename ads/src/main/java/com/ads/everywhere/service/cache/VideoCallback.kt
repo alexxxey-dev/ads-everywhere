@@ -1,4 +1,4 @@
-package com.ads.everywhere.data.service.cache
+package com.ads.everywhere.service.cache
 
 import com.ads.everywhere.data.models.MyVideo
 

@@ -1,4 +1,4 @@
-package com.ads.everywhere.ui.overlay
+package com.ads.everywhere.base
 
 import android.content.Context
 import android.content.Intent
@@ -8,13 +8,13 @@ import android.view.View
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
 import com.ads.everywhere.Analytics
-import com.ads.everywhere.ui.interstitial.DefaultIntOverlay
+import com.ads.everywhere.ui.overlay.DefaultIntOverlay
 import com.ads.everywhere.util.Logs
 import com.ads.everywhere.util.ext.safeAddView
 import com.ads.everywhere.util.ext.safeRemoveView
 
 
-abstract class OverlayView(
+abstract class BaseOverlay(
     private val context: Context
 ) {
     companion object {

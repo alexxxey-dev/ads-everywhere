@@ -1,4 +1,4 @@
-package com.ads.everywhere.ui.base
+package com.ads.everywhere.base
 
 import android.os.Bundle
 import android.view.LayoutInflater

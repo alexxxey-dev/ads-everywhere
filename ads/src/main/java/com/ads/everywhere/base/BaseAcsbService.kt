@@ -1,4 +1,4 @@
-package com.ads.everywhere.data.service.acsb
+package com.ads.everywhere.base
 
 import android.accessibilityservice.AccessibilityService
 import android.content.ComponentName

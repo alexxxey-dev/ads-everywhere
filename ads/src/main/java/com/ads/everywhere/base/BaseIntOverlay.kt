@@ -1,13 +1,12 @@
-package com.ads.everywhere.ui.interstitial
+package com.ads.everywhere.base
 
 import android.content.Context
 import android.graphics.PixelFormat
 import android.view.Gravity
 import android.view.WindowManager
-import com.ads.everywhere.ui.overlay.OverlayView
 import com.ads.everywhere.util.ScreenMetricsCompat
 
-abstract class BaseIntOverlay(private val context: Context) : OverlayView(context) {
+abstract class BaseIntOverlay(private val context: Context) : BaseOverlay(context) {
     override val params = WindowManager.LayoutParams().apply {
         width = ScreenMetricsCompat.screenSize(context).width
         height = ScreenMetricsCompat.screenSize(context).height

@@ -1,4 +1,4 @@
-package com.ads.everywhere.ui.base
+package com.ads.everywhere.base
 
 import androidx.appcompat.app.AppCompatActivity
 import com.ads.everywhere.data.di.CustomKoinComponent

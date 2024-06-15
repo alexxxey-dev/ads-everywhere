@@ -1,4 +1,4 @@
-package com.ads.everywhere.ui.interstitial
+package com.ads.everywhere.ui.overlay
 
 import android.content.Context
 import android.view.View
@@ -11,7 +11,7 @@ import com.ads.everywhere.Analytics
 import com.ads.everywhere.R
 import com.ads.everywhere.data.models.MyVideo
 import com.ads.everywhere.data.repository.AppInfoRepository
-import com.ads.everywhere.ui.overlay.OverlayCallback
+import com.ads.everywhere.base.BaseIntOverlay
 import com.ads.everywhere.util.Logs
 import com.ads.everywhere.util.ext.statusBarHeight
 

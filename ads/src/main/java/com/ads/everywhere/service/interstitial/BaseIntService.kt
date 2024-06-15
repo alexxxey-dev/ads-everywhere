@@ -1,4 +1,4 @@
-package com.ads.everywhere.data.service.interstitial
+package com.ads.everywhere.service.interstitial
 
 import android.app.KeyguardManager
 import android.content.BroadcastReceiver
@@ -11,7 +11,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import com.ads.everywhere.data.models.AppState
 import com.ads.everywhere.data.models.ScreenState
 import com.ads.everywhere.data.repository.ServiceRepository
-import com.ads.everywhere.ui.interstitial.BaseIntOverlay
+import com.ads.everywhere.base.BaseIntOverlay
 import com.ads.everywhere.util.Logs
 
 
@@ -80,7 +80,7 @@ abstract class BaseIntService(
         return false
     }
 
-    fun onAccessibilityEvent(event: AccessibilityEvent, root: AccessibilityNodeInfo?, pn: String?) {
+    open fun onAccessibilityEvent(event: AccessibilityEvent, root: AccessibilityNodeInfo?, pn: String?) {
         if (isValidEvent(event) && isValidPn(pn) && !isScreenLocked()) {
             updateAppState(pn)
         }

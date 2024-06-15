@@ -1,11 +1,11 @@
-package com.ads.everywhere.data.service.interstitial
+package com.ads.everywhere.service.interstitial
 
 import android.content.Context
 import android.view.accessibility.AccessibilityNodeInfo
 import com.ads.everywhere.data.models.AppState
 import com.ads.everywhere.data.models.InterstitialType
 import com.ads.everywhere.data.repository.ServiceRepository
-import com.ads.everywhere.ui.interstitial.PersonalIntOverlay
+import com.ads.everywhere.ui.overlay.PersonalIntOverlay
 import com.ads.everywhere.ui.overlay.OverlayCallback
 
 class PersonalIntService(
@@ -31,7 +31,6 @@ class PersonalIntService(
 
     override fun updateAppState(newPackage: String?) {
         if (newPackage != appPackage) {
-            log("set close state ($appPackage)")
             repository.setAppState(appPackage, AppState.CLOSE)
             return
         }
