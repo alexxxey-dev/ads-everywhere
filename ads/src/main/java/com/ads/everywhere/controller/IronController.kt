@@ -1,29 +1,32 @@
-package com.ads.everywhere.data
+package com.ads.everywhere.controller
 
 import android.content.Context
 import com.ads.everywhere.Analytics
-import com.ads.everywhere.ui.activity.AdActivity
 import com.ads.everywhere.util.Logs
 import com.ads.everywhere.util.ext.isConnected
 import com.ironsource.adqualitysdk.sdk.IronSourceAdQuality
 import com.ironsource.mediationsdk.IronSource
 import com.ironsource.mediationsdk.adunit.adapter.utility.AdInfo
 import com.ironsource.mediationsdk.logger.IronSourceError
+import com.ironsource.mediationsdk.sdk.InitializationListener
 import com.ironsource.mediationsdk.sdk.LevelPlayInterstitialListener
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 
-//TODO test that ad networks can be integrated
-class IronSourceController(private val context: Context) {
+
+class IronController(private val context: Context) : IAdController {
     companion object {
         private const val APP_KEY = "1ecb85de5"
         const val TAG = "IRON_SOURCE_SERVICE"
         private const val DELAY = 1000L
     }
+
+    private var cacheJob: Job? = null
 
     private var showFromService:Boolean = false
     var hideAfterDismiss: Boolean = false
@@ -71,39 +74,43 @@ class IronSourceController(private val context: Context) {
     }
 
     init {
+        initSdk()
+        cacheJob = cacheInterstitial()
+    }
+
+    private fun initSdk(){
         IronSource.setMetaData("do_not_sell", "false")
         IronSource.setMetaData("is_child_directed", "false")
         IronSource.setConsent(true)
-
         IronSourceAdQuality.getInstance().initialize(context, APP_KEY)
         IronSource.init(context, APP_KEY, IronSource.AD_UNIT.INTERSTITIAL)
-        Logs.log(TAG, "initialized")
-
         IronSource.setLevelPlayInterstitialListener(adsListener)
-        cacheInterstitial()
+        Logs.log(TAG, "initialized")
     }
 
-    fun showInterstitial() {
+    override fun onDestroy() {
+        cacheJob?.cancel()
+    }
+
+    override fun showInterstitial() {
         if (!IronSource.isInterstitialReady()) {
             showAfterLoad = true
             return
         }
-        AdActivity.start(context)
+        ActivityController.start(context, ActivityController.SHOW_IRON_INT)
         showFromService = true
     }
 
-    fun hideInterstitial() {
-        AdActivity.stop(context)
+    override fun hideInterstitial() {
+        ActivityController.stop(context, ActivityController.HIDE_IRON_INT)
     }
 
-    private fun cacheInterstitial() {
-        CoroutineScope(Dispatchers.IO).launch {
-            while (this.isActive) {
-                if (!IronSource.isInterstitialReady() && context.isConnected) {
-                    IronSource.loadInterstitial()
-                }
-                delay(DELAY)
+    private fun cacheInterstitial() = CoroutineScope(Dispatchers.IO).launch {
+        while (this.isActive) {
+            if (!IronSource.isInterstitialReady() && context.isConnected) {
+                IronSource.loadInterstitial()
             }
+            delay(DELAY)
         }
     }
 
